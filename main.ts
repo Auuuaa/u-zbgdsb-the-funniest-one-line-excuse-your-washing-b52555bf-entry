@@ -1,46 +1,61 @@
-// The Funniest One-Line Excuse Your Washing Machine Gave for Eating One Sock
+// Entry for: The Funniest One-Line Excuse Your Washing Machine Gave
+// for Eating One Sock (make.fun, slug ending b52555bf).
 //
-// Why this line works:
-// - First-person washing-machine voice: the machine confesses, not denies.
-// - Petty and specific: an off-balance spin cycle, the rubber gasket as
-//   the hiding place, and the all-too-real crime of wet jeans left sitting
-//   in the drum for six hours.
-// - Punchline: "We're even" turns a lost sock into a settled grudge —
-//   the machine isn't broken, it's keeping score.
+// The joke is a confession, not a denial. The drum admits it hid the
+// sock in the gasket on purpose, then flips the blame: six hours of
+// forgotten wet jeans made this a fair trade. Petty, specific, and
+// delivered in the machine's own first-person voice.
 
-import { writeFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const line =
-  "That sock threw my spin cycle off-balance, so I fed it to the rubber gasket. Petty? You left wet jeans in me for six hours. We're even.";
+type Excuse = {
+  confession: string;
+  rebuttal: string;
+  verdict: string;
+};
 
-if (line.length > 160) {
-  throw new Error(`Excuse is ${line.length} characters; limit is 160.`);
+const parts: Excuse = {
+  confession:
+    "That sock threw my spin cycle off-balance, so I fed it to the rubber gasket.",
+  rebuttal: "Petty? You left wet jeans in me for six hours.",
+  verdict: "We're even.",
+};
+
+function assemble(e: Excuse): string {
+  return [e.confession, e.rebuttal, e.verdict].join(" ");
 }
-if (line.includes("\n") || line.includes("\r")) {
-  throw new Error("Excuse must be exactly one line.");
+
+function guard(text: string): string {
+  const problems: string[] = [];
+  if (text.length > 160) problems.push(`too long: ${text.length}/160`);
+  if (/[\r\n]/.test(text)) problems.push("contains a line break");
+  if (text.trim() !== text) problems.push("has stray outer whitespace");
+  if (problems.length > 0) {
+    throw new Error(`Invalid one-line excuse (${problems.join("; ")})`);
+  }
+  return text;
 }
 
-const scriptDir = dirname(fileURLToPath(import.meta.url));
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR;
+function candidateDirs(): string[] {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
+  return fromEnv ? [fromEnv, here] : [here];
+}
 
-let written = false;
-if (outputDir) {
-  try {
-    mkdirSync(outputDir, { recursive: true });
-    writeFileSync(join(outputDir, "entry.txt"), line + "\n", "utf8");
-    written = true;
-  } catch {
-    written = false;
+function persist(text: string): void {
+  for (const dir of candidateDirs()) {
+    try {
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(resolve(dir, "entry.txt"), `${text}\n`, "utf8");
+      return;
+    } catch {
+      // Try the next candidate; stdout below is the last resort.
+    }
   }
 }
-if (!written) {
-  try {
-    writeFileSync(join(scriptDir, "entry.txt"), line + "\n", "utf8");
-  } catch {
-    // Output directory may be read-only; the line still prints below.
-  }
-}
 
-console.log(line);
+const excuse = guard(assemble(parts));
+persist(excuse);
+process.stdout.write(`${excuse}\n`);

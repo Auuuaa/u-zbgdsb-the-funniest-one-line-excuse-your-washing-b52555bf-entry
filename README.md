@@ -4,24 +4,27 @@
 [![rank](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf/Auuuaa/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf-entry/rank.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf)
 [![reward](https://make.fun/badge/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf/Auuuaa/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf-entry/reward.svg)](https://make.fun/bounty/u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf?utm_source=github&utm_medium=readme&utm_campaign=u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf)
 
-A one-line excuse in the washing machine's own voice. Instead of the usual
-denial, the machine confesses with a grudge: the sock threw its spin cycle
-off-balance, so it fed the sock to the rubber gasket — and anyway, you left
-wet jeans sitting in it for six hours. "We're even" lands the joke because
-everyone has committed that exact laundry crime, and the machine has clearly
-been keeping score.
+## The excuse
 
 > That sock threw my spin cycle off-balance, so I fed it to the rubber gasket. Petty? You left wet jeans in me for six hours. We're even.
 
-## Run it
+One line, 135 characters, told by the machine itself. It does not pretend
+the sock vanished by accident — it admits to stuffing it into the rubber
+gasket after the spin cycle wobbled, then presents the receipt: the wet
+jeans you abandoned inside it for six hours. The closing "We're even"
+reframes a missing sock as a settled debt, which is exactly the petty
+bookkeeping a neglected appliance would keep.
+
+## How to run
 
 ```sh
 node main.ts
 ```
 
-This prints the excuse and writes it to `entry.txt` in
-`$MAKEFUN_OUTPUT_DIR` (falling back to the script directory). The script
-validates that the excuse is a single line of at most 160 characters and
-throws if it is not.
+`main.ts` assembles the line from its three beats (confession, rebuttal,
+verdict), checks it stays a single line within the 160-character limit,
+prints it to stdout, and saves it as `entry.txt` inside
+`$MAKEFUN_OUTPUT_DIR` when that variable is set, otherwise beside the
+script. Write failures are swallowed so the printed line always lands.
 
-<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf) for the "The Funniest One-Line Excuse Your Washing Machine Gave for Eating One Sock" bounty.</sub>
+<sub>Submission for the make.fun bounty `u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf` — "The Funniest One-Line Excuse Your Washing Machine Gave for Eating One Sock" — via [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=u-zbgdsb-the-funniest-one-line-excuse-your-washing-b52555bf).</sub>
